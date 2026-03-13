@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cup of Death</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Nosifer&family=Special+Elite&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="vignette"></div>
+    <div id="particles"></div>
+    <div id="horror-flash-img" class="horror-flash-img"></div>
+    <div id="screen-shake-wrapper">
+    
+    <!-- Title Screen -->
+    <div id="title-screen" class="screen active">
+        <div class="flicker">
+            <h1 class="title-text">CUP OF DEATH</h1>
+        </div>
+        <p class="subtitle">Find the skull... or meet your end.</p>
+        <button id="start-btn" class="horror-btn">BEGIN YOUR TORMENT</button>
+        <div class="rules">
+            <p>☠ A skull hides beneath one of three cups ☠</p>
+            <p>☠ Watch carefully as they shuffle ☠</p>
+            <p>☠ Choose wisely... or die ☠</p>
+        </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="game-screen" class="screen">
+        <div class="game-header">
+            <div class="score-display">
+                <span class="score-label">SOULS COLLECTED</span>
+                <span id="score" class="score-value">0</span>
+            </div>
+            <div class="round-display">
+                <span class="round-label">ROUND</span>
+                <span id="round" class="round-value">1</span>
+            </div>
+            <div class="highscore-display">
+                <span class="highscore-label">BEST</span>
+                <span id="highscore" class="highscore-value">0</span>
+            </div>
+        </div>
+
+        <div id="message" class="game-message">Watch closely...</div>
+
+        <div class="cups-container">
+            <div class="cup-wrapper" data-index="0">
+                <div class="cup" id="cup-0">
+                    <div class="cup-body">
+                        <div class="cup-shadow"></div>
+                    </div>
+                </div>
+                <div class="ball-slot" id="ball-0">
+                    <div class="skull">💀</div>
+                </div>
+            </div>
+            <div class="cup-wrapper" data-index="1">
+                <div class="cup" id="cup-1">
+                    <div class="cup-body">
+                        <div class="cup-shadow"></div>
+                    </div>
+                </div>
+                <div class="ball-slot" id="ball-1">
+                    <div class="skull">💀</div>
+                </div>
+            </div>
+            <div class="cup-wrapper" data-index="2">
+                <div class="cup" id="cup-2">
+                    <div class="cup-body">
+                        <div class="cup-shadow"></div>
+                    </div>
+                </div>
+                <div class="ball-slot" id="ball-2">
+                    <div class="skull">💀</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="table-surface"></div>
+    </div>
+
+    <!-- Death Screen -->
+    <div id="death-screen" class="screen">
+        <div class="death-content">
+            <div id="death-text" class="death-text"></div>
+            <div class="death-score">
+                <p>Souls collected before demise:</p>
+                <span id="final-score" class="final-score-value">0</span>
+            </div>
+            <div id="new-highscore" class="new-highscore hidden">NEW RECORD OF SUFFERING</div>
+            <button id="retry-btn" class="horror-btn">RISE FROM THE DEAD</button>
+        </div>
+    </div>
+
+    <!-- Win Round Screen (brief flash) -->
+    <div id="win-overlay" class="overlay">
+        <div class="win-text">THE SKULL IS YOURS... FOR NOW</div>
+    </div>
+
+    </div><!-- end screen-shake-wrapper -->
+
+    <!-- Horror face jump scare overlay -->
+    <div id="jumpscare-overlay" class="jumpscare-overlay">
+        <div class="jumpscare-face">
+            <div class="horror-eye left-eye">
+                <div class="horror-pupil"></div>
+            </div>
+            <div class="horror-eye right-eye">
+                <div class="horror-pupil"></div>
+            </div>
+            <div class="horror-mouth"></div>
+        </div>
+    </div>
+
+    <!-- Subliminal flash images (CSS-drawn horror faces) -->
+    <div id="subliminal" class="subliminal-flash"></div>
+
+    <!-- Creepy hands reaching from edges -->
+    <div id="creepy-hands" class="creepy-hands">
+        <div class="hand hand-left">🫳</div>
+        <div class="hand hand-right">🫳</div>
+        <div class="hand hand-bottom">🫳</div>
+    </div>
+
+    <!-- Heartbeat overlay -->
+    <div id="heartbeat-overlay" class="heartbeat-overlay"></div>
+
+    <!-- Static noise overlay -->
+    <div id="static-overlay" class="static-overlay"></div>
+
+    <!-- Audio elements -->
+    <audio id="sfx-shuffle" preload="auto"></audio>
+    <audio id="sfx-reveal" preload="auto"></audio>
+    <audio id="sfx-death" preload="auto"></audio>
+    <audio id="sfx-win" preload="auto"></audio>
+
+    <script src="game.js"></script>
+</body>
+</html>

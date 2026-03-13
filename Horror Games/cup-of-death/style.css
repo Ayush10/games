@@ -1,0 +1,1162 @@
+/* ===== RESET & BASE ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --blood: #8b0000;
+    --blood-bright: #cc0000;
+    --bone: #d4c5a9;
+    --dark: #0a0a0a;
+    --darker: #050505;
+    --fog: rgba(100, 100, 120, 0.15);
+    --text-glow: 0 0 10px rgba(139, 0, 0, 0.8), 0 0 20px rgba(139, 0, 0, 0.5), 0 0 40px rgba(139, 0, 0, 0.3);
+}
+
+body {
+    background: var(--darker);
+    background-image: 
+        radial-gradient(ellipse at 20% 80%, rgba(139, 0, 0, 0.04) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(80, 0, 0, 0.03) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 50%, rgba(10, 0, 0, 1) 0%, rgba(5, 5, 5, 1) 100%);
+    color: var(--bone);
+    font-family: 'Special Elite', cursive;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+    cursor: default;
+    user-select: none;
+}
+
+/* ===== VIGNETTE OVERLAY ===== */
+#vignette {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.8) 100%);
+    pointer-events: none;
+    z-index: 100;
+}
+
+/* ===== FLOATING PARTICLES ===== */
+#particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.particle {
+    position: absolute;
+    background: rgba(139, 0, 0, 0.3);
+    border-radius: 50%;
+    animation: float-up linear infinite;
+    pointer-events: none;
+}
+
+@keyframes float-up {
+    0% {
+        transform: translateY(100vh) scale(0);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-10vh) scale(1);
+        opacity: 0;
+    }
+}
+
+/* ===== SCREENS ===== */
+.screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+    z-index: 10;
+}
+
+.screen.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease;
+    z-index: 50;
+    background: rgba(0, 0, 0, 0.7);
+}
+
+.overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ===== TITLE SCREEN ===== */
+#title-screen {
+    background: radial-gradient(ellipse at center, rgba(30, 0, 0, 0.4) 0%, transparent 60%);
+}
+
+#title-screen::before {
+    content: '☠';
+    position: absolute;
+    font-size: 40vw;
+    opacity: 0.02;
+    z-index: -1;
+    animation: skull-rotate 30s linear infinite;
+    filter: blur(2px);
+}
+
+@keyframes skull-rotate {
+    0% { transform: rotate(0deg) scale(1); }
+    50% { transform: rotate(180deg) scale(1.1); }
+    100% { transform: rotate(360deg) scale(1); }
+}
+
+.title-text {
+    font-family: 'Nosifer', cursive;
+    font-size: clamp(2.5rem, 8vw, 6rem);
+    color: var(--blood);
+    text-shadow: 
+        0 0 10px rgba(139, 0, 0, 0.8),
+        0 0 20px rgba(139, 0, 0, 0.5),
+        0 0 40px rgba(139, 0, 0, 0.3),
+        0 0 80px rgba(139, 0, 0, 0.15),
+        0 4px 0 #3a0000,
+        0 8px 0 #2a0000,
+        0 12px 20px rgba(0, 0, 0, 0.8);
+    letter-spacing: 0.1em;
+    text-align: center;
+    animation: pulse-glow 3s ease-in-out infinite;
+    -webkit-text-stroke: 1px rgba(139, 0, 0, 0.3);
+}
+
+.flicker {
+    animation: flicker 4s infinite;
+}
+
+@keyframes pulse-glow {
+    0%, 100% {
+        text-shadow: 0 0 10px rgba(139, 0, 0, 0.8), 0 0 20px rgba(139, 0, 0, 0.5), 0 0 40px rgba(139, 0, 0, 0.3);
+    }
+    50% {
+        text-shadow: 0 0 20px rgba(139, 0, 0, 1), 0 0 40px rgba(139, 0, 0, 0.7), 0 0 80px rgba(139, 0, 0, 0.5), 0 0 120px rgba(139, 0, 0, 0.3);
+    }
+}
+
+@keyframes flicker {
+    0%, 19.999%, 22%, 62.999%, 64%, 64.999%, 70%, 100% {
+        opacity: 1;
+    }
+    20%, 21.999%, 63%, 63.999%, 65%, 69.999% {
+        opacity: 0.4;
+    }
+}
+
+.subtitle {
+    font-family: 'Special Elite', cursive;
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
+    color: rgba(212, 197, 169, 0.7);
+    margin: 1.5rem 0 2.5rem;
+    letter-spacing: 0.15em;
+}
+
+.rules {
+    margin-top: 2rem;
+    text-align: center;
+    opacity: 0.5;
+    font-size: 0.9rem;
+    line-height: 2;
+}
+
+/* ===== BUTTONS ===== */
+.horror-btn {
+    font-family: 'Creepster', cursive;
+    font-size: clamp(1.2rem, 3vw, 1.8rem);
+    padding: 1.1rem 3.5rem;
+    background: linear-gradient(180deg, rgba(139, 0, 0, 0.08) 0%, rgba(139, 0, 0, 0.02) 100%);
+    color: var(--blood);
+    border: 2px solid var(--blood);
+    border-radius: 2px;
+    cursor: pointer;
+    letter-spacing: 0.2em;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    text-transform: uppercase;
+    backdrop-filter: blur(2px);
+}
+
+.horror-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(139, 0, 0, 0.25), transparent);
+    transition: left 0.5s ease;
+}
+
+.horror-btn::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(204, 0, 0, 0.5), transparent);
+}
+
+.horror-btn:hover {
+    background: linear-gradient(180deg, rgba(139, 0, 0, 0.2) 0%, rgba(139, 0, 0, 0.08) 100%);
+    text-shadow: var(--text-glow);
+    box-shadow: 
+        0 0 20px rgba(139, 0, 0, 0.3),
+        0 0 40px rgba(139, 0, 0, 0.15),
+        inset 0 0 20px rgba(139, 0, 0, 0.1),
+        0 5px 20px rgba(0, 0, 0, 0.5);
+    transform: scale(1.05);
+    border-color: var(--blood-bright);
+}
+
+.horror-btn:hover::before {
+    left: 100%;
+}
+
+.horror-btn:active {
+    transform: scale(0.98);
+    box-shadow: inset 0 0 30px rgba(139, 0, 0, 0.2);
+}
+
+/* ===== GAME SCREEN ===== */
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 90%;
+    max-width: 700px;
+    padding: 1rem 0;
+    position: absolute;
+    top: 2rem;
+}
+
+.score-display, .round-display, .highscore-display {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.score-label, .round-label, .highscore-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    opacity: 0.5;
+    text-transform: uppercase;
+}
+
+.score-value, .round-value, .highscore-value {
+    font-family: 'Nosifer', cursive;
+    font-size: 2rem;
+    color: var(--blood);
+    text-shadow: var(--text-glow);
+}
+
+.highscore-value {
+    color: rgba(212, 197, 169, 0.6);
+    text-shadow: none;
+}
+
+.game-message {
+    font-family: 'Creepster', cursive;
+    font-size: clamp(1.2rem, 3vw, 2rem);
+    color: var(--bone);
+    text-shadow: 0 0 10px rgba(212, 197, 169, 0.3);
+    margin-bottom: 2rem;
+    min-height: 3rem;
+    display: flex;
+    align-items: center;
+    letter-spacing: 0.1em;
+    opacity: 0.9;
+    transition: opacity 0.3s;
+}
+
+/* ===== CUPS ===== */
+.cups-container {
+    display: flex;
+    gap: clamp(1.5rem, 5vw, 4rem);
+    align-items: flex-end;
+    justify-content: center;
+    position: relative;
+    margin-top: 1rem;
+}
+
+.cup-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    width: clamp(80px, 15vw, 140px);
+    cursor: default;
+    transition: transform 0.15s ease;
+}
+
+.cup-wrapper.clickable {
+    cursor: pointer;
+}
+
+.cup-wrapper.clickable:hover .cup-body {
+    filter: brightness(1.4);
+    transform: scale(1.05);
+    box-shadow: 
+        inset 0 -30px 50px rgba(0,0,0,0.6),
+        inset 0 5px 20px rgba(139, 0, 0, 0.2),
+        0 5px 15px rgba(0,0,0,0.5),
+        0 15px 40px rgba(0,0,0,0.7),
+        0 0 40px rgba(139, 0, 0, 0.2),
+        0 0 80px rgba(139, 0, 0, 0.1);
+    border-color: rgba(139, 0, 0, 0.5);
+}
+
+.cup-wrapper.clickable:hover .cup-shadow {
+    width: 120%;
+    background: radial-gradient(ellipse, rgba(139, 0, 0, 0.15) 0%, rgba(0,0,0,0.5) 30%, transparent 70%);
+}
+
+.cup {
+    position: relative;
+    z-index: 5;
+    transition: transform 0.4s ease;
+}
+
+.cup.lifted {
+    transform: translateY(-80px);
+}
+
+.cup-body {
+    width: clamp(80px, 15vw, 140px);
+    height: clamp(100px, 18vw, 170px);
+    background: 
+        linear-gradient(170deg, rgba(80, 20, 20, 0.35) 0%, transparent 30%),
+        linear-gradient(190deg, transparent 60%, rgba(0, 0, 0, 0.5) 100%),
+        radial-gradient(ellipse at 30% 20%, rgba(120, 30, 30, 0.2) 0%, transparent 50%),
+        linear-gradient(135deg, #2a1515 0%, #1a0808 30%, #120505 60%, #0d0303 100%);
+    border-radius: 8% 8% 42% 42%;
+    position: relative;
+    border: 1px solid rgba(139, 0, 0, 0.25);
+    border-top: 2px solid rgba(139, 0, 0, 0.35);
+    border-bottom: 2px solid rgba(60, 0, 0, 0.4);
+    box-shadow: 
+        inset 0 -30px 50px rgba(0,0,0,0.6),
+        inset 0 5px 20px rgba(139, 0, 0, 0.12),
+        inset -15px 0 30px rgba(0,0,0,0.3),
+        0 5px 15px rgba(0,0,0,0.5),
+        0 15px 40px rgba(0,0,0,0.7),
+        0 0 60px rgba(139, 0, 0, 0.08);
+    transition: filter 0.2s ease, transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+/* Cup knob */
+.cup-body::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 28%;
+    height: 18px;
+    background: 
+        radial-gradient(ellipse at 40% 30%, rgba(120, 30, 30, 0.3) 0%, transparent 60%),
+        linear-gradient(135deg, #3a1818, #1a0808);
+    border-radius: 50%;
+    border: 1px solid rgba(139, 0, 0, 0.3);
+    box-shadow: 0 -2px 8px rgba(0,0,0,0.5), inset 0 2px 4px rgba(139, 0, 0, 0.15);
+}
+
+/* Specular highlight */
+.cup-body::after {
+    content: '';
+    position: absolute;
+    top: 8%;
+    left: 12%;
+    width: 20%;
+    height: 50%;
+    background: linear-gradient(160deg, rgba(200, 80, 80, 0.12) 0%, rgba(139, 0, 0, 0.06) 30%, transparent 60%);
+    border-radius: 50% 30% 50% 40%;
+    pointer-events: none;
+}
+
+.cup-shadow {
+    position: absolute;
+    bottom: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 110%;
+    height: 24px;
+    background: radial-gradient(ellipse, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.3) 40%, transparent 70%);
+    border-radius: 50%;
+    transition: opacity 0.4s ease;
+}
+
+.ball-slot {
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    margin-top: -5px;
+}
+
+.ball-slot.visible {
+    opacity: 1;
+}
+
+.skull {
+    font-size: 2.8rem;
+    filter: drop-shadow(0 0 15px rgba(139, 0, 0, 0.7)) drop-shadow(0 0 30px rgba(139, 0, 0, 0.3));
+    animation: skull-bob 2s ease-in-out infinite, skull-glow 3s ease-in-out infinite;
+}
+
+@keyframes skull-bob {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-5px) scale(1.05); }
+}
+
+@keyframes skull-glow {
+    0%, 100% { filter: drop-shadow(0 0 15px rgba(139, 0, 0, 0.7)) drop-shadow(0 0 30px rgba(139, 0, 0, 0.3)); }
+    50% { filter: drop-shadow(0 0 25px rgba(204, 0, 0, 0.9)) drop-shadow(0 0 50px rgba(139, 0, 0, 0.5)) drop-shadow(0 0 80px rgba(139, 0, 0, 0.2)); }
+}
+
+/* ===== TABLE SURFACE ===== */
+.table-surface {
+    position: absolute;
+    bottom: 15%;
+    left: 5%;
+    width: 90%;
+    height: 3px;
+    background: linear-gradient(90deg, transparent 0%, rgba(139, 0, 0, 0.15) 15%, rgba(139, 0, 0, 0.4) 50%, rgba(139, 0, 0, 0.15) 85%, transparent 100%);
+    box-shadow: 
+        0 0 30px rgba(139, 0, 0, 0.15),
+        0 0 60px rgba(139, 0, 0, 0.05),
+        0 1px 0 rgba(139, 0, 0, 0.2);
+    border-radius: 50%;
+}
+
+.table-surface::before {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 10%;
+    width: 80%;
+    height: 80px;
+    background: linear-gradient(to bottom, rgba(139, 0, 0, 0.04) 0%, transparent 100%);
+    pointer-events: none;
+}
+
+.table-surface::after {
+    content: '';
+    position: absolute;
+    bottom: 3px;
+    left: 15%;
+    width: 70%;
+    height: 60px;
+    background: linear-gradient(to top, rgba(139, 0, 0, 0.03) 0%, transparent 100%);
+    pointer-events: none;
+}
+
+/* ===== SHUFFLE ANIMATION ===== */
+.cup-wrapper {
+    transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.cup-wrapper.shuffling {
+    transition: transform 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* ===== DEATH SCREEN ===== */
+#death-screen {
+    background: 
+        radial-gradient(ellipse at center, rgba(60, 0, 0, 0.2) 0%, transparent 50%),
+        radial-gradient(ellipse at 30% 70%, rgba(80, 0, 0, 0.1) 0%, transparent 40%),
+        var(--darker);
+}
+
+#death-screen::before {
+    content: '⛧';
+    position: absolute;
+    font-size: 50vw;
+    opacity: 0.015;
+    color: var(--blood);
+    animation: slow-spin 60s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes slow-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+#death-screen.active {
+    animation: screen-shake 0.5s ease-out;
+}
+
+@keyframes screen-shake {
+    0%, 100% { transform: translate(0); }
+    10% { transform: translate(-10px, -5px); }
+    20% { transform: translate(10px, 5px); }
+    30% { transform: translate(-8px, 3px); }
+    40% { transform: translate(8px, -3px); }
+    50% { transform: translate(-5px, 5px); }
+    60% { transform: translate(5px, -5px); }
+    70% { transform: translate(-3px, 2px); }
+    80% { transform: translate(3px, -2px); }
+}
+
+.death-content {
+    text-align: center;
+    max-width: 600px;
+    padding: 2rem;
+}
+
+.death-text {
+    font-family: 'Creepster', cursive;
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    color: var(--blood-bright);
+    line-height: 1.8;
+    margin-bottom: 2rem;
+    text-shadow: 0 0 10px rgba(204, 0, 0, 0.5);
+    min-height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.death-text .typewriter {
+    display: inline;
+}
+
+.death-score {
+    margin: 2rem 0;
+    opacity: 0.7;
+}
+
+.death-score p {
+    font-size: 0.9rem;
+    letter-spacing: 0.2em;
+    margin-bottom: 0.5rem;
+}
+
+.final-score-value {
+    font-family: 'Nosifer', cursive;
+    font-size: 3rem;
+    color: var(--blood);
+    text-shadow: var(--text-glow);
+}
+
+.new-highscore {
+    font-family: 'Nosifer', cursive;
+    font-size: 1rem;
+    color: var(--blood-bright);
+    text-shadow: var(--text-glow);
+    animation: pulse-glow 1.5s ease-in-out infinite;
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.2em;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ===== WIN OVERLAY ===== */
+.win-text {
+    font-family: 'Creepster', cursive;
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    color: #4a9e4a;
+    text-shadow: 0 0 20px rgba(74, 158, 74, 0.5), 0 0 40px rgba(74, 158, 74, 0.3);
+    letter-spacing: 0.1em;
+    animation: win-pulse 0.5s ease-out;
+}
+
+@keyframes win-pulse {
+    0% { transform: scale(0.5); opacity: 0; }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* ===== BLOOD DRIP EFFECT ===== */
+.blood-drip {
+    position: fixed;
+    top: 0;
+    width: 8px;
+    background: linear-gradient(to bottom, var(--blood-bright), var(--blood));
+    border-radius: 0 0 50% 50%;
+    z-index: 90;
+    animation: drip 2s ease-in forwards;
+}
+
+@keyframes drip {
+    0% { height: 0; opacity: 1; }
+    70% { height: 40vh; opacity: 1; }
+    100% { height: 50vh; opacity: 0; }
+}
+
+/* ===== SCREEN FLASH ===== */
+.screen-flash {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--blood-bright);
+    z-index: 200;
+    animation: flash 0.3s ease-out forwards;
+    pointer-events: none;
+}
+
+@keyframes flash {
+    0% { opacity: 0.8; }
+    100% { opacity: 0; }
+}
+
+/* ===== WRONG CUP HIGHLIGHT ===== */
+.cup-wrapper.wrong .cup-body {
+    border-color: var(--blood-bright);
+    box-shadow: 
+        inset 0 -20px 40px rgba(0,0,0,0.5),
+        0 0 30px rgba(204, 0, 0, 0.5),
+        0 0 60px rgba(204, 0, 0, 0.3);
+}
+
+.cup-wrapper.correct .cup-body {
+    border-color: #4a9e4a;
+    box-shadow: 
+        inset 0 -20px 40px rgba(0,0,0,0.5),
+        0 0 30px rgba(74, 158, 74, 0.5),
+        0 0 60px rgba(74, 158, 74, 0.3);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 500px) {
+    .game-header {
+        top: 1rem;
+        width: 95%;
+    }
+    
+    .cups-container {
+        gap: 1rem;
+    }
+    
+    .cup-body {
+        width: 80px;
+        height: 100px;
+    }
+    
+    .skull {
+        font-size: 1.8rem;
+    }
+}
+
+/* ===== AMBIENT ANIMATION ===== */
+@keyframes ambient-sway {
+    0%, 100% { transform: rotate(-0.5deg); }
+    50% { transform: rotate(0.5deg); }
+}
+
+body {
+    animation: ambient-sway 8s ease-in-out infinite;
+}
+
+/* ===== GLITCH EFFECT FOR DEATH ===== */
+.glitch {
+    animation: glitch 0.3s infinite;
+}
+
+@keyframes glitch {
+    0% { transform: translate(0); filter: hue-rotate(0deg); }
+    20% { transform: translate(-2px, 2px); filter: hue-rotate(90deg); }
+    40% { transform: translate(2px, -2px); filter: hue-rotate(180deg); }
+    60% { transform: translate(-1px, -1px); filter: hue-rotate(270deg); }
+    80% { transform: translate(1px, 1px); filter: hue-rotate(360deg); }
+    100% { transform: translate(0); filter: hue-rotate(0deg); }
+}
+
+/* ===== SCREEN SHAKE WRAPPER ===== */
+#screen-shake-wrapper {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+#screen-shake-wrapper.shaking {
+    animation: heavy-shake 0.6s ease-out;
+}
+
+#screen-shake-wrapper.shaking-intense {
+    animation: intense-shake 1s ease-out;
+}
+
+#screen-shake-wrapper.shaking-subtle {
+    animation: subtle-shake 0.3s ease-out;
+}
+
+@keyframes heavy-shake {
+    0%, 100% { transform: translate(0) rotate(0); }
+    5% { transform: translate(-15px, -8px) rotate(-2deg); }
+    10% { transform: translate(15px, 10px) rotate(2deg); }
+    15% { transform: translate(-12px, 5px) rotate(-1.5deg); }
+    20% { transform: translate(12px, -8px) rotate(1.5deg); }
+    25% { transform: translate(-10px, -5px) rotate(-1deg); }
+    30% { transform: translate(10px, 6px) rotate(1deg); }
+    40% { transform: translate(-6px, 3px) rotate(-0.5deg); }
+    50% { transform: translate(5px, -3px) rotate(0.5deg); }
+    60% { transform: translate(-3px, 2px) rotate(-0.3deg); }
+    70% { transform: translate(2px, -1px) rotate(0.2deg); }
+    80% { transform: translate(-1px, 1px) rotate(0); }
+}
+
+@keyframes intense-shake {
+    0% { transform: translate(0) rotate(0) scale(1); }
+    2% { transform: translate(-20px, -15px) rotate(-3deg) scale(1.02); }
+    4% { transform: translate(20px, 12px) rotate(3deg) scale(0.98); }
+    6% { transform: translate(-18px, 10px) rotate(-2.5deg) scale(1.01); }
+    8% { transform: translate(18px, -12px) rotate(2.5deg) scale(0.99); }
+    10% { transform: translate(-15px, -8px) rotate(-2deg) scale(1.01); }
+    15% { transform: translate(12px, 8px) rotate(1.5deg); }
+    20% { transform: translate(-10px, -6px) rotate(-1deg); }
+    30% { transform: translate(8px, 5px) rotate(0.8deg); }
+    40% { transform: translate(-5px, -3px) rotate(-0.5deg); }
+    50% { transform: translate(3px, 2px) rotate(0.3deg); }
+    70% { transform: translate(-1px, 1px) rotate(0); }
+    100% { transform: translate(0) rotate(0) scale(1); }
+}
+
+@keyframes subtle-shake {
+    0%, 100% { transform: translate(0); }
+    25% { transform: translate(-3px, -2px); }
+    50% { transform: translate(3px, 2px); }
+    75% { transform: translate(-2px, 1px); }
+}
+
+/* ===== JUMPSCARE OVERLAY ===== */
+.jumpscare-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #0a0000;
+    z-index: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.jumpscare-overlay.active {
+    opacity: 1;
+    visibility: visible;
+    animation: jumpscare-in 0.15s ease-out;
+}
+
+@keyframes jumpscare-in {
+    0% { transform: scale(3); opacity: 0; }
+    50% { transform: scale(0.9); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.jumpscare-face {
+    position: relative;
+    width: 300px;
+    height: 400px;
+    animation: face-twitch 0.1s infinite;
+}
+
+@keyframes face-twitch {
+    0% { transform: translate(0, 0) rotate(0); }
+    25% { transform: translate(-3px, 2px) rotate(-1deg); }
+    50% { transform: translate(2px, -3px) rotate(1deg); }
+    75% { transform: translate(-1px, -1px) rotate(-0.5deg); }
+    100% { transform: translate(1px, 1px) rotate(0.5deg); }
+}
+
+.horror-eye {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    background: #000;
+    border-radius: 50%;
+    border: 4px solid #1a0000;
+    box-shadow: 0 0 30px rgba(139, 0, 0, 0.8), inset 0 0 20px rgba(139, 0, 0, 0.5);
+    overflow: hidden;
+}
+
+.left-eye { top: 80px; left: 40px; }
+.right-eye { top: 80px; right: 40px; }
+
+.horror-pupil {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    background: radial-gradient(circle, #cc0000 30%, #4a0000 70%, #000 100%);
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: pupil-dart 0.2s infinite;
+    box-shadow: 0 0 15px rgba(204, 0, 0, 0.8);
+}
+
+@keyframes pupil-dart {
+    0% { transform: translate(-50%, -50%); }
+    25% { transform: translate(-30%, -60%); }
+    50% { transform: translate(-70%, -40%); }
+    75% { transform: translate(-40%, -70%); }
+    100% { transform: translate(-50%, -50%); }
+}
+
+.horror-mouth {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 160px;
+    height: 120px;
+    background: #000;
+    border-radius: 0 0 50% 50%;
+    border: 4px solid #1a0000;
+    box-shadow: 0 0 30px rgba(139, 0, 0, 0.5), inset 0 0 30px rgba(139, 0, 0, 0.3);
+    overflow: hidden;
+    animation: mouth-gape 0.15s infinite alternate;
+}
+
+.horror-mouth::before {
+    content: '▼ ▼ ▼ ▼ ▼ ▼ ▼ ▼';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #d4c5a9;
+    font-size: 14px;
+    letter-spacing: -2px;
+    text-shadow: 0 0 5px rgba(212, 197, 169, 0.5);
+}
+
+.horror-mouth::after {
+    content: '▲ ▲ ▲ ▲ ▲ ▲ ▲ ▲';
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #d4c5a9;
+    font-size: 14px;
+    letter-spacing: -2px;
+    text-shadow: 0 0 5px rgba(212, 197, 169, 0.5);
+}
+
+@keyframes mouth-gape {
+    0% { height: 100px; }
+    100% { height: 140px; }
+}
+
+/* ===== SUBLIMINAL FLASH ===== */
+.subliminal-flash {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 400;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #0a0000;
+    font-size: 15vw;
+    color: var(--blood-bright);
+    text-shadow: 0 0 50px rgba(204, 0, 0, 0.8);
+}
+
+.subliminal-flash.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ===== CREEPY HANDS ===== */
+.creepy-hands {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 80;
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+
+.creepy-hands.active {
+    opacity: 1;
+}
+
+.hand {
+    position: absolute;
+    font-size: 4rem;
+    filter: grayscale(1) brightness(0.3) sepia(1) hue-rotate(-30deg);
+    opacity: 0;
+    transition: all 2s ease;
+}
+
+.hand-left {
+    left: -60px;
+    top: 50%;
+    transform: translateY(-50%) rotate(90deg) scaleX(-1);
+}
+
+.hand-right {
+    right: -60px;
+    top: 40%;
+    transform: translateY(-50%) rotate(-90deg);
+}
+
+.hand-bottom {
+    bottom: -60px;
+    left: 50%;
+    transform: translateX(-50%) rotate(180deg);
+}
+
+.creepy-hands.active .hand-left {
+    left: 10px;
+    opacity: 0.6;
+}
+
+.creepy-hands.active .hand-right {
+    right: 10px;
+    opacity: 0.6;
+}
+
+.creepy-hands.active .hand-bottom {
+    bottom: 10px;
+    opacity: 0.6;
+}
+
+/* ===== HEARTBEAT OVERLAY ===== */
+.heartbeat-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 60;
+    opacity: 0;
+    background: radial-gradient(ellipse at center, transparent 30%, rgba(139, 0, 0, 0.15) 100%);
+}
+
+.heartbeat-overlay.active {
+    animation: heartbeat-pulse 0.8s ease-in-out infinite;
+}
+
+@keyframes heartbeat-pulse {
+    0% { opacity: 0; }
+    15% { opacity: 1; }
+    30% { opacity: 0.2; }
+    45% { opacity: 0.8; }
+    60% { opacity: 0; }
+    100% { opacity: 0; }
+}
+
+/* ===== STATIC NOISE OVERLAY ===== */
+.static-overlay {
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    pointer-events: none;
+    z-index: 300;
+    opacity: 0;
+    visibility: hidden;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.5'/%3E%3C/svg%3E");
+    mix-blend-mode: overlay;
+}
+
+.static-overlay.active {
+    opacity: 0.4;
+    visibility: visible;
+    animation: static-flicker 0.05s infinite;
+}
+
+@keyframes static-flicker {
+    0% { transform: translate(0, 0); }
+    25% { transform: translate(-5%, -5%); }
+    50% { transform: translate(5%, 5%); }
+    75% { transform: translate(-3%, 3%); }
+    100% { transform: translate(3%, -3%); }
+}
+
+/* ===== HORROR FLASH IMAGE ===== */
+.horror-flash-img {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 450;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #050000;
+}
+
+.horror-flash-img.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.horror-flash-img .horror-symbol {
+    font-size: 30vw;
+    filter: drop-shadow(0 0 40px rgba(139, 0, 0, 0.8));
+    animation: horror-zoom 0.3s ease-out;
+}
+
+@keyframes horror-zoom {
+    0% { transform: scale(5) rotate(15deg); opacity: 0; }
+    30% { transform: scale(0.8) rotate(-5deg); opacity: 1; }
+    100% { transform: scale(1) rotate(0); opacity: 1; }
+}
+
+/* ===== DEATH SCREEN ENHANCED ===== */
+#death-screen .death-content {
+    animation: death-content-appear 1s ease-out 0.5s both;
+}
+
+@keyframes death-content-appear {
+    0% { opacity: 0; transform: translateY(30px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== RANDOM FLICKER ON GAME SCREEN ===== */
+#game-screen.creepy-flicker {
+    animation: creepy-screen-flicker 0.1s;
+}
+
+@keyframes creepy-screen-flicker {
+    0% { filter: brightness(1) invert(0); }
+    30% { filter: brightness(3) invert(1); }
+    60% { filter: brightness(0.3) invert(0); }
+    100% { filter: brightness(1) invert(0); }
+}
+
+/* ===== EYES WATCHING FROM DARKNESS ===== */
+.watching-eye {
+    position: fixed;
+    width: 20px;
+    height: 12px;
+    background: radial-gradient(ellipse, rgba(204, 0, 0, 0.8) 30%, transparent 70%);
+    border-radius: 50%;
+    z-index: 5;
+    animation: eye-blink 4s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes eye-blink {
+    0%, 45%, 55%, 100% { transform: scaleY(1); opacity: 0.6; }
+    48%, 52% { transform: scaleY(0.1); opacity: 0.2; }
+}
+
+/* ===== BLOOD SPLATTER ON DEATH ===== */
+.blood-splatter {
+    position: fixed;
+    z-index: 85;
+    pointer-events: none;
+    font-size: 8vw;
+    opacity: 0;
+    animation: splatter-appear 0.3s ease-out forwards;
+}
+
+@keyframes splatter-appear {
+    0% { transform: scale(0) rotate(0deg); opacity: 0; }
+    50% { transform: scale(1.3) rotate(10deg); opacity: 1; }
+    100% { transform: scale(1) rotate(5deg); opacity: 0.8; }
+}
+
+/* ===== DISTORTION ON HIGHER ROUNDS ===== */
+.distorted {
+    animation: distortion 2s ease-in-out infinite;
+}
+
+@keyframes distortion {
+    0%, 100% { filter: none; }
+    25% { filter: hue-rotate(5deg) saturate(1.2); }
+    50% { filter: hue-rotate(-5deg) saturate(0.8) brightness(0.95); }
+    75% { filter: hue-rotate(3deg) contrast(1.1); }
+}
+
+/* ===== BREATHING VIGNETTE ===== */
+#vignette.breathing {
+    animation: vignette-breathe 4s ease-in-out infinite;
+}
+
+@keyframes vignette-breathe {
+    0%, 100% { 
+        background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.8) 100%);
+    }
+    50% { 
+        background: radial-gradient(ellipse at center, transparent 25%, rgba(0,0,0,0.9) 100%);
+    }
+}
+
+/* ===== CURSOR TRAIL BLOOD ===== */
+.cursor-blood {
+    position: fixed;
+    width: 6px;
+    height: 6px;
+    background: var(--blood);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 1000;
+    animation: blood-fade 1s ease-out forwards;
+}
+
+@keyframes blood-fade {
+    0% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(1.5); opacity: 0.4; }
+    100% { transform: scale(0.5) translateY(20px); opacity: 0; }
+}

@@ -1,0 +1,591 @@
+/* ===== CSS-ART CUPS, SKULL & TABLE ===== */
+
+/* Cup wrapper */
+.cup-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    width: var(--cup-width);
+    cursor: default;
+    transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.cup-wrapper.clickable { cursor: pointer; }
+
+.cup-wrapper.clickable:hover .cup-body {
+    filter: brightness(1.5);
+    border-color: rgba(224, 0, 0, 0.5);
+    box-shadow:
+        inset 0 -25px 50px rgba(0, 0, 0, 0.6),
+        inset 0 5px 25px rgba(224, 0, 0, 0.15),
+        0 0 25px rgba(224, 0, 0, 0.3),
+        0 0 50px rgba(224, 0, 0, 0.12),
+        0 10px 35px rgba(0, 0, 0, 0.8);
+}
+
+.cup-wrapper.clickable:hover .cup-rim {
+    border-color: rgba(224, 0, 0, 0.5);
+    box-shadow: 0 0 12px rgba(224, 0, 0, 0.3);
+}
+
+.cup-wrapper.clickable:hover .cup-stem,
+.cup-wrapper.clickable:hover .cup-base {
+    border-color: rgba(224, 0, 0, 0.3);
+}
+
+/* Cup container (lifts together) */
+.cup {
+    position: relative;
+    z-index: 5;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.cup.lifted {
+    transform: translateY(-95px) rotateX(-5deg);
+}
+
+/* ===== CUP BODY (goblet bowl) ===== */
+.cup-body {
+    width: var(--cup-width);
+    height: var(--cup-height);
+    background:
+        linear-gradient(160deg,
+            #2d1515 0%,
+            #1f0c0c 15%,
+            #180808 35%,
+            #1a0a0a 55%,
+            #120606 75%,
+            #0d0505 100%
+        );
+    clip-path: polygon(12% 0%, 88% 0%, 100% 100%, 0% 100%);
+    position: relative;
+    border: 2px solid rgba(139, 0, 0, 0.45);
+    box-shadow:
+        inset 0 -30px 55px rgba(0, 0, 0, 0.7),
+        inset 0 5px 25px rgba(139, 0, 0, 0.12),
+        inset 0 0 40px rgba(26, 5, 5, 0.5),
+        0 10px 40px rgba(0, 0, 0, 0.85),
+        0 0 20px rgba(139, 0, 0, 0.12);
+    transition: filter 0.2s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    overflow: hidden;
+}
+
+/* Engraving lines (visible now) */
+.cup-body::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background:
+        repeating-linear-gradient(
+            30deg,
+            transparent,
+            transparent 14px,
+            rgba(139, 0, 0, 0.08) 14px,
+            rgba(139, 0, 0, 0.08) 15px
+        ),
+        repeating-linear-gradient(
+            -30deg,
+            transparent,
+            transparent 20px,
+            rgba(107, 58, 42, 0.06) 20px,
+            rgba(107, 58, 42, 0.06) 21px
+        );
+    pointer-events: none;
+}
+
+/* Cup rim */
+.cup-rim {
+    position: absolute;
+    top: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 78%;
+    height: 12px;
+    background: linear-gradient(
+        90deg,
+        #1a0a0a,
+        #3a1818 20%,
+        #5a2828 40%,
+        #4a2020 50%,
+        #5a2828 60%,
+        #3a1818 80%,
+        #1a0a0a
+    );
+    border-radius: 50%;
+    border: 1px solid rgba(139, 0, 0, 0.4);
+    box-shadow:
+        0 0 10px rgba(139, 0, 0, 0.2),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Inner rim darkness */
+.cup-inner-rim {
+    position: absolute;
+    top: 2px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 68%;
+    height: 8px;
+    background: radial-gradient(ellipse, rgba(0, 0, 0, 0.9) 40%, transparent 80%);
+    border-radius: 50%;
+    z-index: 2;
+}
+
+/* Highlight reflection (boosted) */
+.cup-highlight {
+    position: absolute;
+    top: 10%;
+    left: 16%;
+    width: 22%;
+    height: 38%;
+    background: linear-gradient(
+        155deg,
+        rgba(255, 255, 255, 0.08),
+        rgba(255, 255, 255, 0.02) 40%,
+        transparent 70%
+    );
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+/* Crack detail */
+.cup-crack {
+    position: absolute;
+    top: 20%;
+    right: 22%;
+    width: 2px;
+    height: 40%;
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        rgba(0, 0, 0, 0.6) 20%,
+        rgba(42, 0, 0, 0.4) 50%,
+        rgba(0, 0, 0, 0.5) 80%,
+        transparent
+    );
+    transform: rotate(-8deg);
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+/* Rust/blood stain patches */
+.cup-stain {
+    position: absolute;
+    bottom: 15%;
+    left: 20%;
+    width: 35%;
+    height: 25%;
+    background: radial-gradient(ellipse, rgba(107, 58, 42, 0.15), transparent 70%);
+    pointer-events: none;
+}
+
+/* ===== CUP STEM ===== */
+.cup-stem {
+    width: 12px;
+    height: 20px;
+    background: linear-gradient(
+        90deg,
+        #1a0a0a,
+        #2a1515 30%,
+        #3a1818 50%,
+        #2a1515 70%,
+        #1a0a0a
+    );
+    border-left: 1px solid rgba(139, 0, 0, 0.2);
+    border-right: 1px solid rgba(139, 0, 0, 0.2);
+    margin-top: -2px;
+}
+
+/* ===== CUP BASE ===== */
+.cup-base {
+    width: 50%;
+    height: 8px;
+    background: linear-gradient(
+        90deg,
+        #1a0a0a,
+        #3a1818 30%,
+        #4a2020 50%,
+        #3a1818 70%,
+        #1a0a0a
+    );
+    border-radius: 0 0 4px 4px;
+    border: 1px solid rgba(139, 0, 0, 0.25);
+    border-top: none;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.5);
+}
+
+/* Cup ground shadow */
+.cup-shadow-ground {
+    width: 90%;
+    height: 16px;
+    background: radial-gradient(ellipse, rgba(0, 0, 0, 0.65) 0%, transparent 70%);
+    border-radius: 50%;
+    transition: all 0.4s ease;
+    margin-top: 2px;
+}
+
+.cup.lifted ~ .cup-shadow-ground {
+    width: 115%;
+    height: 10px;
+    opacity: 0.3;
+    background: radial-gradient(ellipse, rgba(0, 0, 0, 0.25) 0%, transparent 70%);
+}
+
+/* ===== BALL SLOT ===== */
+.ball-slot {
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease, transform 0.3s var(--transition-bounce);
+    margin-top: -10px;
+    position: relative;
+    z-index: 3;
+    transform: scale(0.8);
+}
+
+.ball-slot.visible {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* ===== CSS SKULL ART (menacing) ===== */
+.skull-art {
+    animation: skull-bob 2.5s ease-in-out infinite, skull-glow-intense 3s ease-in-out infinite;
+    position: relative;
+    transform-origin: center bottom;
+}
+
+@keyframes skull-glow-intense {
+    0%, 100% {
+        filter:
+            drop-shadow(0 0 8px rgba(224, 0, 0, 0.5))
+            drop-shadow(0 0 16px rgba(139, 0, 0, 0.3));
+    }
+    50% {
+        filter:
+            drop-shadow(0 0 14px rgba(224, 0, 0, 0.8))
+            drop-shadow(0 0 28px rgba(255, 68, 0, 0.3))
+            drop-shadow(0 0 40px rgba(139, 0, 0, 0.2));
+    }
+}
+
+/* Cranium (bigger, more ominous) */
+.skull-cranium {
+    width: 46px;
+    height: 42px;
+    background: radial-gradient(
+        ellipse at 50% 55%,
+        #ddd0ba 0%,
+        #d4c5a9 25%,
+        #b8a88e 55%,
+        #8a7a66 80%,
+        #6a5a46 100%
+    );
+    border-radius: 48% 48% 38% 38%;
+    position: relative;
+    box-shadow:
+        inset 0 -6px 12px rgba(0, 0, 0, 0.4),
+        inset 0 2px 6px rgba(255, 255, 255, 0.05),
+        0 0 15px rgba(224, 0, 0, 0.35),
+        0 0 30px rgba(139, 0, 0, 0.2);
+}
+
+/* Eye sockets (deeper, more menacing) */
+.skull-eye {
+    position: absolute;
+    background: radial-gradient(
+        circle at 50% 40%,
+        #050000 0%,
+        #0a0000 40%,
+        #1a0505 70%,
+        #2a0a0a 100%
+    );
+    border-radius: 45% 45% 50% 50%;
+    top: 38%;
+    box-shadow:
+        inset 0 0 6px rgba(224, 0, 0, 0.5),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.8),
+        0 0 8px rgba(224, 0, 0, 0.25);
+    overflow: hidden;
+}
+
+/* Asymmetric eyes */
+.skull-eye-l {
+    left: 15%;
+    width: 11px;
+    height: 12px;
+}
+
+.skull-eye-r {
+    right: 15%;
+    width: 10px;
+    height: 11px;
+    border-radius: 50% 42% 48% 45%;
+}
+
+/* Red glow inside eyes */
+.skull-eye-glow {
+    position: absolute;
+    top: 30%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 4px;
+    background: radial-gradient(circle, var(--ember) 0%, rgba(224, 0, 0, 0.4) 50%, transparent 70%);
+    border-radius: 50%;
+    animation: eye-ember-pulse 2s ease-in-out infinite;
+}
+
+@keyframes eye-ember-pulse {
+    0%, 100% { opacity: 0.4; transform: translateX(-50%) scale(1); }
+    50% { opacity: 0.9; transform: translateX(-50%) scale(1.3); }
+}
+
+/* Nose (deeper, shadowed) */
+.skull-nose {
+    position: absolute;
+    bottom: 16%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 8px solid #1a0a05;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6));
+}
+
+/* Crack line across skull */
+.skull-crack-line {
+    position: absolute;
+    top: 15%;
+    left: 30%;
+    width: 45%;
+    height: 60%;
+    border-left: 1.5px solid rgba(42, 20, 10, 0.6);
+    border-radius: 0;
+    transform: rotate(12deg);
+    pointer-events: none;
+    clip-path: polygon(0 0, 2px 0, 2px 30%, 4px 32%, 2px 34%, 2px 65%, 0px 67%, 2px 69%, 2px 100%, 0 100%);
+}
+
+/* Blood/rust stain on cranium */
+.skull-stain {
+    position: absolute;
+    top: 5%;
+    right: 10%;
+    width: 40%;
+    height: 30%;
+    background: radial-gradient(ellipse, rgba(107, 58, 42, 0.25) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+/* Jaw (more defined) */
+.skull-jaw {
+    width: 36px;
+    height: 14px;
+    background: linear-gradient(
+        to bottom,
+        #c8b898,
+        #b8a888 40%,
+        #a09070 80%,
+        #8a7a60
+    );
+    border-radius: 2px 2px 40% 40%;
+    margin: -3px auto 0;
+    position: relative;
+    box-shadow:
+        inset 0 -4px 6px rgba(0, 0, 0, 0.3),
+        inset 0 1px 2px rgba(255, 255, 255, 0.04),
+        0 3px 6px rgba(0, 0, 0, 0.4);
+}
+
+/* Teeth (irregular) */
+.skull-teeth {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 26px;
+    height: 5px;
+    background:
+        linear-gradient(90deg,
+            transparent 0px,
+            #c8b898 1px, #c8b898 3px,
+            #2a1a0a 3px, #2a1a0a 4px,
+            #c8b898 4px, #c8b898 6.5px,
+            #2a1a0a 6.5px, #2a1a0a 7.5px,
+            #b8a888 7.5px, #b8a888 10px,
+            #2a1a0a 10px, #2a1a0a 11px,
+            #c8b898 11px, #c8b898 12.5px,
+            #1a0a05 12.5px, #1a0a05 14px,
+            #c8b898 14px, #c8b898 16px,
+            #2a1a0a 16px, #2a1a0a 17px,
+            #b8a888 17px, #b8a888 19.5px,
+            #2a1a0a 19.5px, #2a1a0a 20.5px,
+            #c8b898 20.5px, #c8b898 23px,
+            #2a1a0a 23px, #2a1a0a 24px,
+            #c8b898 24px, #c8b898 26px,
+            transparent 26px
+        );
+    border-radius: 0 0 1px 1px;
+}
+
+/* Jaw blood stain */
+.skull-jaw-stain {
+    position: absolute;
+    bottom: 0;
+    left: 15%;
+    width: 50%;
+    height: 60%;
+    background: radial-gradient(ellipse, rgba(139, 0, 0, 0.15), transparent 70%);
+    pointer-events: none;
+}
+
+/* ===== CUP STATES ===== */
+.cup-wrapper.wrong .cup-body {
+    border-color: var(--blood-bright) !important;
+    box-shadow:
+        inset 0 -25px 50px rgba(0, 0, 0, 0.6),
+        0 0 35px rgba(224, 0, 0, 0.6),
+        0 0 70px rgba(224, 0, 0, 0.3),
+        0 0 100px rgba(139, 0, 0, 0.15) !important;
+}
+
+.cup-wrapper.correct .cup-body {
+    border-color: var(--ghost-green) !important;
+    box-shadow:
+        inset 0 -25px 50px rgba(0, 0, 0, 0.6),
+        0 0 35px var(--ghost-glow),
+        0 0 70px rgba(74, 158, 74, 0.3) !important;
+}
+
+/* ===== TABLE SURFACE ===== */
+.table-surface {
+    width: 90vw;
+    max-width: 750px;
+    height: 55px;
+    background: linear-gradient(
+        to bottom,
+        #1a0e08 0%,
+        #150a06 20%,
+        #120805 50%,
+        #0d0604 80%,
+        #0a0403 100%
+    );
+    position: relative;
+    border-top: 2px solid rgba(139, 0, 0, 0.3);
+    border-radius: 0 0 3px 3px;
+    box-shadow:
+        0 5px 20px rgba(0, 0, 0, 0.6),
+        0 0 30px rgba(139, 0, 0, 0.06),
+        inset 0 2px 10px rgba(0, 0, 0, 0.5);
+    margin-top: 4px;
+    overflow: hidden;
+}
+
+/* Wood grain */
+.table-grain {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background:
+        repeating-linear-gradient(
+            90deg,
+            transparent,
+            transparent 8px,
+            rgba(107, 58, 42, 0.04) 8px,
+            rgba(107, 58, 42, 0.04) 9px
+        ),
+        repeating-linear-gradient(
+            92deg,
+            transparent,
+            transparent 22px,
+            rgba(80, 40, 25, 0.03) 22px,
+            rgba(80, 40, 25, 0.03) 24px
+        );
+    pointer-events: none;
+}
+
+/* Scratch marks */
+.table-scratches {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background:
+        linear-gradient(25deg, transparent 40%, rgba(255, 255, 255, 0.015) 40.5%, transparent 41%),
+        linear-gradient(-15deg, transparent 55%, rgba(255, 255, 255, 0.01) 55.5%, transparent 56%),
+        linear-gradient(40deg, transparent 20%, rgba(255, 255, 255, 0.012) 20.5%, transparent 21%),
+        linear-gradient(-35deg, transparent 70%, rgba(255, 255, 255, 0.008) 70.5%, transparent 71%);
+    pointer-events: none;
+}
+
+/* Blood stains on table */
+.table-blood-stain {
+    position: absolute;
+    background: radial-gradient(ellipse, rgba(139, 0, 0, 0.12), transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.table-stain-1 {
+    top: 10%;
+    left: 20%;
+    width: 40px;
+    height: 20px;
+}
+
+.table-stain-2 {
+    top: 30%;
+    right: 25%;
+    width: 30px;
+    height: 15px;
+    transform: rotate(-20deg);
+}
+
+/* Table edge red glow */
+.table-edge-glow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, transparent 5%, rgba(224, 0, 0, 0.15) 30%, rgba(224, 0, 0, 0.2) 50%, rgba(224, 0, 0, 0.15) 70%, transparent 95%);
+    pointer-events: none;
+}
+
+/* Cup number */
+.cup-number {
+    font-family: 'Special Elite', cursive;
+    font-size: 0.7rem;
+    color: var(--bone-dim);
+    opacity: 0.35;
+    margin-top: 0.5rem;
+    letter-spacing: 0.2em;
+    text-align: center;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 500px) {
+    :root {
+        --cup-width: 80px;
+        --cup-height: 105px;
+    }
+
+    .skull-cranium { width: 36px; height: 33px; }
+    .skull-eye-l { width: 9px; height: 10px; }
+    .skull-eye-r { width: 8px; height: 9px; }
+    .skull-jaw { width: 28px; height: 11px; }
+    .skull-teeth { width: 20px; }
+    .ball-slot { height: 48px; }
+    .cup-stem { height: 14px; width: 10px; }
+    .cup-base { height: 6px; }
+    .table-surface { height: 35px; }
+}

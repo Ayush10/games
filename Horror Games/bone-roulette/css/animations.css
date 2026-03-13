@@ -1,0 +1,304 @@
+/* ===== ALL KEYFRAMES ===== */
+
+@keyframes pulse-glow {
+    0%, 100% {
+        text-shadow: 0 0 10px rgba(139, 0, 0, 0.8), 0 0 20px rgba(139, 0, 0, 0.5), 0 0 40px rgba(139, 0, 0, 0.3);
+    }
+    50% {
+        text-shadow: 0 0 20px rgba(139, 0, 0, 1), 0 0 40px rgba(139, 0, 0, 0.7), 0 0 80px rgba(139, 0, 0, 0.5), 0 0 120px rgba(139, 0, 0, 0.3);
+    }
+}
+
+@keyframes flicker {
+    0%, 19.999%, 22%, 62.999%, 64%, 64.999%, 70%, 100% {
+        opacity: 1;
+    }
+    20%, 21.999%, 63%, 63.999%, 65%, 69.999% {
+        opacity: 0.33;
+    }
+}
+
+@keyframes float-up {
+    0% {
+        transform: translateY(100vh) scale(0);
+        opacity: 0;
+    }
+    10% { opacity: 0.7; }
+    90% { opacity: 0.7; }
+    100% {
+        transform: translateY(-10vh) scale(1);
+        opacity: 0;
+    }
+}
+
+@keyframes skull-bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+}
+
+@keyframes skull-glow {
+    0%, 100% {
+        filter: drop-shadow(0 0 6px rgba(139, 0, 0, 0.4));
+    }
+    50% {
+        filter: drop-shadow(0 0 14px rgba(139, 0, 0, 0.8)) drop-shadow(0 0 25px rgba(139, 0, 0, 0.3));
+    }
+}
+
+@keyframes screen-shake {
+    0%, 100% { transform: translate(0); }
+    10% { transform: translate(-10px, -5px); }
+    20% { transform: translate(10px, 5px); }
+    30% { transform: translate(-8px, 3px); }
+    40% { transform: translate(8px, -3px); }
+    50% { transform: translate(-5px, 5px); }
+    60% { transform: translate(5px, -5px); }
+    70% { transform: translate(-3px, 2px); }
+    80% { transform: translate(3px, -2px); }
+}
+
+@keyframes glitch-slices {
+    0%   { clip-path: inset(40% 0 20% 0); transform: translate(-3px, 0); filter: hue-rotate(0deg); }
+    20%  { clip-path: inset(10% 0 60% 0); transform: translate(3px, 0); filter: hue-rotate(90deg); }
+    40%  { clip-path: inset(70% 0 5% 0);  transform: translate(-2px, 0); filter: hue-rotate(180deg); }
+    60%  { clip-path: inset(20% 0 40% 0); transform: translate(2px, 0); filter: hue-rotate(270deg); }
+    80%  { clip-path: inset(50% 0 10% 0); transform: translate(-1px, 0); filter: hue-rotate(360deg); }
+    100% { clip-path: inset(5% 0 80% 0);  transform: translate(1px, 0); filter: hue-rotate(0deg); }
+}
+
+@keyframes breathe {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.015); opacity: 0.96; }
+}
+
+@keyframes drip {
+    0% { height: 0; opacity: 1; }
+    70% { height: 45vh; opacity: 1; }
+    100% { height: 55vh; opacity: 0; }
+}
+
+@keyframes flash {
+    0% { opacity: 0.85; }
+    100% { opacity: 0; }
+}
+
+@keyframes win-pulse {
+    0% { transform: scale(0.5); opacity: 0; }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes sway-shadow {
+    0%, 100% { transform: translateX(0) scaleX(1); }
+    30% { transform: translateX(5px) scaleX(1.02); }
+    70% { transform: translateX(-3px) scaleX(0.98); }
+}
+
+@keyframes eye-fade {
+    0% { opacity: 0; }
+    15% { opacity: 0.7; }
+    85% { opacity: 0.7; }
+    100% { opacity: 0; }
+}
+
+@keyframes milestone-slide {
+    0% { transform: translate(-50%, -50%) scaleX(0); opacity: 0; }
+    60% { transform: translate(-50%, -50%) scaleX(1.05); }
+    100% { transform: translate(-50%, -50%) scaleX(1); opacity: 1; }
+}
+
+@keyframes corruption {
+    0% { transform: translate(0) skewX(0); filter: none; }
+    10% { transform: translate(-5px, 2px) skewX(-2deg); filter: saturate(3) hue-rotate(30deg); }
+    20% { transform: translate(3px, -1px) skewX(1deg); filter: invert(0.1); }
+    30% { transform: translate(-2px, 3px) skewX(-1deg); filter: saturate(0.5) brightness(1.5); }
+    40% { transform: translate(4px, -2px) skewX(2deg); filter: hue-rotate(-30deg) contrast(1.3); }
+    50% { transform: translate(-1px, 1px) skewX(0); filter: invert(0.15) saturate(2); }
+    60% { transform: translate(2px, -3px) skewX(-1deg); filter: brightness(0.7) hue-rotate(60deg); }
+    70% { transform: translate(-3px, 2px) skewX(1deg); filter: none; }
+    80% { transform: translate(1px, -1px) skewX(-2deg); filter: saturate(3) brightness(1.2); }
+    90% { transform: translate(-2px, 1px) skewX(0); filter: invert(0.1); }
+    100% { transform: translate(0) skewX(0); filter: none; }
+}
+
+@keyframes scanline-roll {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100vh); }
+}
+
+@keyframes cup-hover-glow {
+    0%, 100% { box-shadow: 0 0 15px rgba(139, 0, 0, 0.2); }
+    50% { box-shadow: 0 0 25px rgba(139, 0, 0, 0.4), 0 0 45px rgba(139, 0, 0, 0.15); }
+}
+
+@keyframes ambient-sway {
+    0%, 100% { transform: rotate(-0.3deg); }
+    50% { transform: rotate(0.3deg); }
+}
+
+/* ===== ENHANCED HORROR ANIMATIONS ===== */
+
+/* Violent screen shake for death */
+@keyframes death-shake-heavy {
+    0%   { transform: translate(0, 0) rotate(0); }
+    5%   { transform: translate(-15px, -8px) rotate(-1.5deg); }
+    10%  { transform: translate(12px, 10px) rotate(2deg); }
+    15%  { transform: translate(-18px, 5px) rotate(-2.5deg); }
+    20%  { transform: translate(15px, -12px) rotate(1.8deg); }
+    25%  { transform: translate(-10px, 15px) rotate(-1deg); }
+    30%  { transform: translate(18px, -5px) rotate(3deg); }
+    35%  { transform: translate(-8px, -10px) rotate(-2deg); }
+    40%  { transform: translate(10px, 8px) rotate(1.5deg); }
+    45%  { transform: translate(-12px, -3px) rotate(-1.2deg); }
+    50%  { transform: translate(5px, 6px) rotate(0.8deg); }
+    60%  { transform: translate(-4px, -5px) rotate(-0.5deg); }
+    70%  { transform: translate(3px, 3px) rotate(0.3deg); }
+    80%  { transform: translate(-2px, -2px) rotate(-0.2deg); }
+    90%  { transform: translate(1px, 1px) rotate(0.1deg); }
+    100% { transform: translate(0, 0) rotate(0); }
+}
+
+/* Subtle persistent tremor for high rounds */
+@keyframes screen-tremor {
+    0%, 100% { transform: translate(0, 0); }
+    10% { transform: translate(-1px, 0.5px); }
+    20% { transform: translate(0.5px, -1px); }
+    30% { transform: translate(-0.5px, 1px); }
+    40% { transform: translate(1px, -0.5px); }
+    50% { transform: translate(-0.5px, -0.5px); }
+    60% { transform: translate(0.5px, 0.5px); }
+    70% { transform: translate(-1px, -0.5px); }
+    80% { transform: translate(0.5px, 1px); }
+    90% { transform: translate(1px, -0.5px); }
+}
+
+/* Blood pulse (red vignette throb) */
+@keyframes blood-pulse {
+    0%, 100% {
+        box-shadow: inset 0 0 80px rgba(139, 0, 0, 0.15), inset 0 0 150px rgba(139, 0, 0, 0.05);
+    }
+    50% {
+        box-shadow: inset 0 0 120px rgba(139, 0, 0, 0.35), inset 0 0 200px rgba(139, 0, 0, 0.15);
+    }
+}
+
+/* Horror face pulse */
+@keyframes horror-face-breathe {
+    0%, 100% { transform: scale(1); opacity: 0.06; }
+    50% { transform: scale(1.03); opacity: 0.1; }
+}
+
+/* Creepy text waver */
+@keyframes text-waver {
+    0%, 100% { transform: translateX(0) skewX(0); }
+    25% { transform: translateX(-1px) skewX(-0.3deg); }
+    75% { transform: translateX(1px) skewX(0.3deg); }
+}
+
+/* Death text distortion */
+@keyframes death-text-glitch {
+    0%, 100% { transform: translate(0); filter: none; }
+    15% { transform: translate(-2px, 1px); filter: hue-rotate(90deg); }
+    30% { transform: translate(1px, -1px); filter: brightness(1.5); }
+    45% { transform: translate(-1px, 0); filter: saturate(2); }
+    60% { transform: translate(2px, 1px); filter: invert(0.05); }
+    75% { transform: translate(0, -1px); filter: hue-rotate(-45deg); }
+}
+
+/* Splatter burst */
+@keyframes splatter-burst {
+    0% { transform: scale(0) rotate(0); opacity: 1; }
+    40% { transform: scale(1.2) rotate(15deg); opacity: 0.9; }
+    100% { transform: scale(1.5) rotate(30deg); opacity: 0; }
+}
+
+/* Creeping shadow advance */
+@keyframes shadow-creep {
+    0% { transform: translateX(0) scaleX(1); opacity: 0.3; }
+    50% { transform: translateX(30px) scaleX(1.1); opacity: 0.5; }
+    100% { transform: translateX(0) scaleX(1); opacity: 0.3; }
+}
+
+/* Spooky float for horror elements */
+@keyframes horror-float {
+    0%, 100% { transform: translateY(0) rotate(0); }
+    25% { transform: translateY(-5px) rotate(1deg); }
+    50% { transform: translateY(-2px) rotate(-0.5deg); }
+    75% { transform: translateY(-7px) rotate(0.5deg); }
+}
+
+/* Static noise flicker */
+@keyframes static-noise {
+    0% { opacity: 0.03; }
+    10% { opacity: 0.06; }
+    20% { opacity: 0.02; }
+    30% { opacity: 0.08; }
+    40% { opacity: 0.03; }
+    50% { opacity: 0.05; }
+    60% { opacity: 0.02; }
+    70% { opacity: 0.07; }
+    80% { opacity: 0.04; }
+    90% { opacity: 0.06; }
+    100% { opacity: 0.03; }
+}
+
+/* Dripping text */
+@keyframes text-drip {
+    0%, 85% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(5px); opacity: 0.7; }
+}
+
+/* Score bump when score changes */
+@keyframes score-bump {
+    0% { transform: scale(1); }
+    30% { transform: scale(1.35); filter: brightness(1.5); }
+    60% { transform: scale(0.95); }
+    100% { transform: scale(1); }
+}
+
+/* Cup entrance from below */
+@keyframes cup-entrance {
+    0% {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    60% {
+        opacity: 1;
+        transform: translateY(-5px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Skull reveal bounce */
+@keyframes skull-reveal {
+    0% {
+        transform: scale(0) rotate(-10deg);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.2) rotate(3deg);
+        opacity: 1;
+    }
+    70% {
+        transform: scale(0.9) rotate(-1deg);
+    }
+    100% {
+        transform: scale(1) rotate(0);
+        opacity: 1;
+    }
+}
+
+/* Screen transition exit */
+@keyframes screen-exit {
+    0% { transform: scale(1); filter: blur(0); opacity: 1; }
+    100% { transform: scale(1.03); filter: blur(3px); opacity: 0; }
+}
+
+/* Win overlay green border pulse */
+@keyframes win-border-pulse {
+    0%, 100% { border-color: rgba(74, 158, 74, 0.2); box-shadow: 0 0 40px rgba(74, 158, 74, 0.1); }
+    50% { border-color: rgba(74, 158, 74, 0.5); box-shadow: 0 0 60px rgba(74, 158, 74, 0.25), inset 0 0 30px rgba(74, 158, 74, 0.08); }
+}

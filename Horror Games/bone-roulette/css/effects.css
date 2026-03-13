@@ -1,0 +1,490 @@
+/* ===== VISUAL EFFECTS ===== */
+
+/* Background scene container */
+#bg-scene {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Fog canvas */
+#fog-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0.45;
+    mix-blend-mode: screen;
+}
+
+/* Vignette */
+#vignette {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: radial-gradient(ellipse at center, transparent 35%, rgba(0, 0, 0, 0.85) 100%);
+    pointer-events: none;
+    z-index: 100;
+    transition: background 2s ease;
+}
+
+/* Scanlines */
+#scanlines {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0, 0, 0, 0.025) 2px,
+        rgba(0, 0, 0, 0.025) 4px
+    );
+    pointer-events: none;
+    z-index: 95;
+}
+
+/* Rolling scanline bar */
+#scanlines::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.015);
+    animation: scanline-roll 8s linear infinite;
+}
+
+/* Glitch overlay */
+#glitch-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 105;
+    opacity: 0;
+    background: var(--darker);
+    mix-blend-mode: difference;
+    transition: opacity 0.05s;
+}
+
+#glitch-overlay.active {
+    opacity: 1;
+    animation: glitch-slices 0.12s steps(3) infinite;
+}
+
+/* Blood container */
+#blood-container {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 90;
+}
+
+/* Blood drip */
+.blood-drip {
+    position: fixed;
+    top: 0;
+    width: 6px;
+    background: linear-gradient(to bottom, var(--blood-bright), var(--blood), var(--blood-dark));
+    border-radius: 0 0 50% 50%;
+    z-index: 90;
+    animation: drip 2.2s ease-in forwards;
+    filter: blur(0.3px);
+}
+
+.blood-drip::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 10px;
+    height: 8px;
+    background: var(--blood);
+    border-radius: 50%;
+    opacity: 0.8;
+}
+
+/* Screen flash */
+.screen-flash {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 200;
+    animation: flash 0.35s ease-out forwards;
+    pointer-events: none;
+}
+
+/* Particles */
+#particles {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.particle {
+    position: absolute;
+    background: rgba(139, 0, 0, 0.25);
+    border-radius: 50%;
+    animation: float-up linear infinite;
+    pointer-events: none;
+}
+
+/* Shadow figures */
+#shadow-figures {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.shadow-figure {
+    position: absolute;
+    top: 10%;
+    width: 60px;
+    height: 80%;
+    background: linear-gradient(
+        to bottom,
+        rgba(5, 5, 5, 0.95),
+        rgba(5, 5, 5, 0.6) 60%,
+        transparent
+    );
+    border-radius: 30px 30px 0 0;
+    opacity: 0.5;
+    transition: transform 3s ease, opacity 3s ease;
+    animation: sway-shadow 8s ease-in-out infinite;
+}
+
+.shadow-left {
+    left: -20px;
+}
+
+.shadow-right {
+    right: -20px;
+    animation-delay: -4s;
+}
+
+/* Watching eyes */
+#watching-eyes {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 4;
+}
+
+.eye-pair {
+    position: absolute;
+    display: flex;
+    gap: 8px;
+    animation: eye-fade 5s ease-in-out forwards;
+}
+
+.eye-dot {
+    width: 5px;
+    height: 7px;
+    background: radial-gradient(circle, #ffd700 30%, rgba(255, 165, 0, 0.5) 70%, transparent);
+    border-radius: 50%;
+    box-shadow: 0 0 6px rgba(255, 215, 0, 0.4);
+}
+
+/* Jumpscare container */
+#jumpscare-container {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 300;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.jumpscare-face {
+    width: 60vmin;
+    height: 60vmin;
+    opacity: 0;
+    transition: opacity 0.03s;
+}
+
+.jumpscare-face.active {
+    opacity: 1;
+}
+
+/* Body corruption class */
+body.corrupted {
+    animation: corruption 0.15s steps(2) infinite;
+}
+
+/* Screen darken levels (applied via JS) */
+.vignette-level-1 { background: radial-gradient(ellipse at center, transparent 30%, rgba(0, 0, 0, 0.88) 100%) !important; }
+.vignette-level-2 { background: radial-gradient(ellipse at center, transparent 25%, rgba(0, 0, 0, 0.90) 100%) !important; }
+.vignette-level-3 { background: radial-gradient(ellipse at center, transparent 20%, rgba(0, 0, 0, 0.92) 100%) !important; }
+.vignette-level-4 { background: radial-gradient(ellipse at center, transparent 15%, rgba(0, 0, 0, 0.94) 100%) !important; }
+.vignette-level-5 { background: radial-gradient(ellipse at center, transparent 10%, rgba(0, 0, 0, 0.96) 100%) !important; }
+
+/* ===== ENHANCED HORROR EFFECTS ===== */
+
+/* Heavy death shake */
+body.death-shake {
+    animation: death-shake-heavy 0.8s ease-out;
+}
+
+/* Screen tremor at high rounds */
+body.screen-tremor {
+    animation: screen-tremor 0.3s linear infinite;
+}
+
+/* Blood pulse overlay (red edge throb) */
+#blood-pulse-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 98;
+    box-shadow: inset 0 0 80px rgba(139, 0, 0, 0), inset 0 0 150px rgba(139, 0, 0, 0);
+    transition: all 1s ease;
+}
+
+#blood-pulse-overlay.active {
+    animation: blood-pulse 2s ease-in-out infinite;
+}
+
+/* Static noise texture overlay */
+#static-noise {
+    position: fixed;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    pointer-events: none;
+    z-index: 96;
+    opacity: 0.06;
+    background-image:
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    animation: static-noise 0.5s steps(5) infinite;
+}
+
+/* Horror face background (subliminal) */
+.horror-bg-face {
+    position: fixed;
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0.12;
+    animation: horror-face-breathe 8s ease-in-out infinite;
+}
+
+.horror-bg-face-1 {
+    /* Screaming face - right side */
+    right: -20px;
+    top: 20%;
+    width: 180px;
+    height: 220px;
+    background:
+        radial-gradient(circle at 35% 30%, #1a0505 8px, transparent 9px),
+        radial-gradient(circle at 65% 30%, #1a0505 8px, transparent 9px),
+        radial-gradient(ellipse at 50% 65%, #0a0000 20px, transparent 21px),
+        radial-gradient(ellipse at 50% 45%, rgba(20, 5, 5, 0.8) 50%, transparent 70%);
+    border-radius: 40% 40% 45% 45%;
+    filter: blur(2px);
+}
+
+.horror-bg-face-2 {
+    /* Hollow face - left side */
+    left: -15px;
+    bottom: 15%;
+    width: 150px;
+    height: 190px;
+    background:
+        radial-gradient(circle at 40% 35%, #000 6px, transparent 7px),
+        radial-gradient(circle at 60% 35%, #000 6px, transparent 7px),
+        radial-gradient(circle at 50% 55%, #0a0000 4px, transparent 5px),
+        radial-gradient(ellipse at 50% 75%, #0a0000 12px, transparent 13px),
+        radial-gradient(ellipse at 50% 45%, rgba(15, 5, 5, 0.7) 45%, transparent 65%);
+    border-radius: 45%;
+    filter: blur(3px);
+    animation-delay: -4s;
+}
+
+/* Blood splatter marks */
+.blood-splatter {
+    position: fixed;
+    pointer-events: none;
+    z-index: 89;
+    animation: splatter-burst 1.5s ease-out forwards;
+}
+
+.blood-splatter-dot {
+    position: absolute;
+    background: var(--blood);
+    border-radius: 50%;
+    box-shadow: 0 0 4px var(--blood-dark);
+}
+
+/* Creepy hand reaching from edge */
+.horror-hand {
+    position: fixed;
+    bottom: 0;
+    width: 40px;
+    height: 120px;
+    pointer-events: none;
+    z-index: 5;
+    opacity: 0;
+    transition: opacity 3s ease, transform 3s ease;
+}
+
+.horror-hand.visible {
+    opacity: 0.35;
+}
+
+.horror-hand-left {
+    left: 5%;
+    background: linear-gradient(
+        to top,
+        transparent,
+        rgba(10, 5, 5, 0.8) 30%,
+        rgba(10, 5, 5, 0.6) 60%,
+        transparent 90%
+    );
+    border-radius: 8px 15px 0 0;
+    transform: translateY(30px) rotate(-5deg);
+}
+
+.horror-hand-left.visible {
+    transform: translateY(0) rotate(-5deg);
+}
+
+.horror-hand-right {
+    right: 5%;
+    background: linear-gradient(
+        to top,
+        transparent,
+        rgba(10, 5, 5, 0.8) 30%,
+        rgba(10, 5, 5, 0.6) 60%,
+        transparent 90%
+    );
+    border-radius: 15px 8px 0 0;
+    transform: translateY(30px) rotate(5deg);
+}
+
+.horror-hand-right.visible {
+    transform: translateY(0) rotate(5deg);
+}
+
+/* Death screen enhancement */
+#screen-death.active {
+    animation: death-shake-heavy 0.8s ease-out;
+}
+
+.death-title {
+    animation: pulse-glow 2s ease-in-out infinite, text-waver 3s ease-in-out infinite;
+}
+
+/* Enhanced shadow figures with creep animation */
+.shadow-figure.aggressive {
+    animation: shadow-creep 6s ease-in-out infinite;
+    width: 80px;
+}
+
+/* Pulsing eye dots at high difficulty */
+.eye-dot.pulsing {
+    animation: pulse-glow 1s ease-in-out infinite;
+    width: 7px;
+    height: 9px;
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.6), 0 0 20px rgba(255, 0, 0, 0.2);
+}
+
+/* Dripping text effect class */
+.text-dripping {
+    position: relative;
+}
+
+.text-dripping::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 30%;
+    width: 3px;
+    height: 12px;
+    background: var(--blood);
+    border-radius: 0 0 50% 50%;
+    animation: text-drip 2s ease-in-out infinite;
+}
+
+/* Screen flash variants */
+.screen-flash-white {
+    background: rgba(255, 255, 255, 0.9) !important;
+    animation: flash 0.15s ease-out forwards !important;
+}
+
+/* Inverted flash for jump scares */
+.invert-flash {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 250;
+    background: white;
+    mix-blend-mode: difference;
+    opacity: 0;
+    transition: opacity 0.05s;
+}
+
+.invert-flash.active {
+    opacity: 1;
+}
+
+/* Blood pool gradient at bottom of screen */
+#bg-scene::after {
+    content: '';
+    position: fixed;
+    bottom: 0; left: 0;
+    width: 100%;
+    height: 120px;
+    background: linear-gradient(
+        to top,
+        rgba(60, 0, 0, 0.35) 0%,
+        rgba(40, 0, 0, 0.15) 40%,
+        transparent 100%
+    );
+    pointer-events: none;
+    z-index: 6;
+}
+
+/* Blood stain marks on screen edges */
+#bg-scene::before {
+    content: '';
+    position: fixed;
+    top: 0; right: 0;
+    width: 80px;
+    height: 200px;
+    background:
+        radial-gradient(ellipse at 80% 20%, rgba(80, 0, 0, 0.2) 0%, transparent 60%),
+        radial-gradient(ellipse at 90% 60%, rgba(60, 0, 0, 0.15) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 6;
+}
+
+/* Score bump animation */
+.score-bump {
+    animation: score-bump 0.4s ease-out;
+}
+
+/* Cup entrance slide */
+.cup-entrance {
+    animation: cup-entrance 0.6s ease-out both;
+}
+
+.cup-entrance:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.cup-entrance:nth-child(3) {
+    animation-delay: 0.2s;
+}

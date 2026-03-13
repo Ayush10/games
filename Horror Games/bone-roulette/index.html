@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Bone Roulette</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Eater&family=Nosifer&family=Special+Elite&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/typography.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/cups.css">
+    <link rel="stylesheet" href="css/effects.css">
+</head>
+<body>
+    <!-- Background scene layer -->
+    <div id="bg-scene">
+        <canvas id="fog-canvas"></canvas>
+        <div id="shadow-figures">
+            <div class="shadow-figure shadow-left"></div>
+            <div class="shadow-figure shadow-right"></div>
+        </div>
+        <div id="watching-eyes"></div>
+        <div id="particles"></div>
+        <!-- Subliminal horror faces in background -->
+        <div class="horror-bg-face horror-bg-face-1"></div>
+        <div class="horror-bg-face horror-bg-face-2"></div>
+        <!-- Creepy hands reaching from bottom -->
+        <div class="horror-hand horror-hand-left" id="horror-hand-left"></div>
+        <div class="horror-hand horror-hand-right" id="horror-hand-right"></div>
+    </div>
+
+    <!-- Persistent overlays -->
+    <div id="vignette"></div>
+    <div id="blood-pulse-overlay"></div>
+    <div id="static-noise"></div>
+    <div id="scanlines"></div>
+    <div id="glitch-overlay"></div>
+    <div id="invert-flash" class="invert-flash"></div>
+    <div id="blood-container"></div>
+    <div id="jumpscare-container"></div>
+
+    <!-- Title Screen -->
+    <div id="screen-title" class="screen active">
+        <div class="title-flicker">
+            <h1 class="title-main">BONE ROULETTE</h1>
+        </div>
+        <p class="title-sub">The dead don't gamble. The living shouldn't.</p>
+        <button id="btn-start" class="btn-horror">PLACE YOUR WAGER</button>
+        <div class="rules-panel">
+            <p>&#9760; A skull hides beneath one of three cups &#9760;</p>
+            <p>&#9760; Watch the shuffle. Choose correctly. Survive. &#9760;</p>
+            <p>&#9760; Choose wrong... and the game chooses for you. &#9760;</p>
+        </div>
+        <div class="controls-hint">
+            <span>CLICK or press 1 / 2 / 3</span>
+        </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="screen-game" class="screen">
+        <header class="hud">
+            <div class="hud-cell">
+                <span class="hud-label">SOULS</span>
+                <span id="hud-score-val" class="hud-value hud-value-blood">0</span>
+            </div>
+            <div class="hud-cell">
+                <span class="hud-label">ROUND</span>
+                <span id="hud-round-val" class="hud-value">1</span>
+            </div>
+            <div class="hud-cell">
+                <span class="hud-label">STREAK</span>
+                <span id="hud-streak-val" class="hud-value">0</span>
+            </div>
+            <div class="hud-cell">
+                <span class="hud-label">RECORD</span>
+                <span id="hud-best-val" class="hud-value hud-value-dim">0</span>
+            </div>
+        </header>
+
+        <div id="milestone-banner" class="milestone-banner hidden">
+            <span id="milestone-text"></span>
+        </div>
+
+        <div id="game-msg" class="game-message">Watch closely...</div>
+
+        <div class="table-area">
+            <div class="cups-row" id="cups-row">
+                <!-- Cup 0 -->
+                <div class="cup-wrapper" data-cup="0">
+                    <div class="cup" id="cup-0">
+                        <div class="cup-body">
+                            <div class="cup-rim"></div>
+                            <div class="cup-inner-rim"></div>
+                            <div class="cup-highlight"></div>
+                            <div class="cup-crack"></div>
+                            <div class="cup-stain"></div>
+                        </div>
+                        <div class="cup-stem"></div>
+                        <div class="cup-base"></div>
+                    </div>
+                    <div class="cup-shadow-ground"></div>
+                    <div class="ball-slot" id="ball-0">
+                        <div class="skull-art">
+                            <div class="skull-cranium">
+                                <div class="skull-eye skull-eye-l"><div class="skull-eye-glow"></div></div>
+                                <div class="skull-eye skull-eye-r"><div class="skull-eye-glow"></div></div>
+                                <div class="skull-nose"></div>
+                                <div class="skull-crack-line"></div>
+                                <div class="skull-stain"></div>
+                            </div>
+                            <div class="skull-jaw">
+                                <div class="skull-teeth"></div>
+                                <div class="skull-jaw-stain"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="cup-number">I</div>
+                </div>
+                <!-- Cup 1 -->
+                <div class="cup-wrapper" data-cup="1">
+                    <div class="cup" id="cup-1">
+                        <div class="cup-body">
+                            <div class="cup-rim"></div>
+                            <div class="cup-inner-rim"></div>
+                            <div class="cup-highlight"></div>
+                            <div class="cup-crack"></div>
+                            <div class="cup-stain"></div>
+                        </div>
+                        <div class="cup-stem"></div>
+                        <div class="cup-base"></div>
+                    </div>
+                    <div class="cup-shadow-ground"></div>
+                    <div class="ball-slot" id="ball-1">
+                        <div class="skull-art">
+                            <div class="skull-cranium">
+                                <div class="skull-eye skull-eye-l"><div class="skull-eye-glow"></div></div>
+                                <div class="skull-eye skull-eye-r"><div class="skull-eye-glow"></div></div>
+                                <div class="skull-nose"></div>
+                                <div class="skull-crack-line"></div>
+                                <div class="skull-stain"></div>
+                            </div>
+                            <div class="skull-jaw">
+                                <div class="skull-teeth"></div>
+                                <div class="skull-jaw-stain"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="cup-number">II</div>
+                </div>
+                <!-- Cup 2 -->
+                <div class="cup-wrapper" data-cup="2">
+                    <div class="cup" id="cup-2">
+                        <div class="cup-body">
+                            <div class="cup-rim"></div>
+                            <div class="cup-inner-rim"></div>
+                            <div class="cup-highlight"></div>
+                            <div class="cup-crack"></div>
+                            <div class="cup-stain"></div>
+                        </div>
+                        <div class="cup-stem"></div>
+                        <div class="cup-base"></div>
+                    </div>
+                    <div class="cup-shadow-ground"></div>
+                    <div class="ball-slot" id="ball-2">
+                        <div class="skull-art">
+                            <div class="skull-cranium">
+                                <div class="skull-eye skull-eye-l"><div class="skull-eye-glow"></div></div>
+                                <div class="skull-eye skull-eye-r"><div class="skull-eye-glow"></div></div>
+                                <div class="skull-nose"></div>
+                                <div class="skull-crack-line"></div>
+                                <div class="skull-stain"></div>
+                            </div>
+                            <div class="skull-jaw">
+                                <div class="skull-teeth"></div>
+                                <div class="skull-jaw-stain"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="cup-number">III</div>
+                </div>
+            </div>
+            <div class="table-surface">
+                <div class="table-grain"></div>
+                <div class="table-scratches"></div>
+                <div class="table-blood-stain table-stain-1"></div>
+                <div class="table-blood-stain table-stain-2"></div>
+                <div class="table-edge-glow"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Death Screen -->
+    <div id="screen-death" class="screen">
+        <div class="death-content" id="death-content">
+            <h2 class="death-title">YOU ARE DEAD</h2>
+            <div id="death-quote" class="death-quote"></div>
+            <div id="death-narration" class="death-text"></div>
+            <div class="death-stats">
+                <p class="death-stat-label">Souls collected before demise:</p>
+                <span id="death-score" class="death-score-val">0</span>
+                <div id="death-highscore-badge" class="hs-badge hidden">NEW RECORD OF SUFFERING</div>
+            </div>
+            <button id="btn-retry" class="btn-horror">CLAW YOUR WAY BACK</button>
+        </div>
+    </div>
+
+    <!-- Win Overlay -->
+    <div id="overlay-win" class="overlay">
+        <div class="win-text" id="win-text"></div>
+    </div>
+
+    <!-- JS in dependency order -->
+    <script src="js/utils.js"></script>
+    <script src="js/state.js"></script>
+    <script src="js/messages.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/effects.js"></script>
+    <script src="js/difficulty.js"></script>
+    <script src="js/cups.js"></script>
+    <script src="js/shuffle.js"></script>
+    <script src="js/screens.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
